@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер Привычек</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-calendar-check"></i> Трекер Привычек</h1>
+            <p class="subtitle">Отмечайте свои достижения каждый день</p>
+        </header>
+
+        <main class="main-content">
+            <div class="habits-section">
+                <div class="habits-header">
+                    <h2><i class="fas fa-list"></i> Мои привычки</h2>
+                    <button class="btn btn-primary" id="addHabitBtn">
+                        <i class="fas fa-plus"></i> Добавить привычку
+                    </button>
+                </div>
+                
+                <div class="habits-list" id="habitsList">
+                    <!-- Привычки будут добавлены через JavaScript -->
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalDays">0</div>
+                    <div class="stat-label">Всего дней</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="currentStreak">0</div>
+                    <div class="stat-label">Текущая серия</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="longestStreak">0</div>
+                    <div class="stat-label">Лучшая серия</div>
+                </div>
+            </div>
+
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <button class="nav-btn" id="prevMonth">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h2 id="currentMonth">Январь 2024</h2>
+                    <button class="nav-btn" id="nextMonth">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="calendar">
+                    <div class="calendar-weekdays">
+                        <div class="weekday">Пн</div>
+                        <div class="weekday">Вт</div>
+                        <div class="weekday">Ср</div>
+                        <div class="weekday">Чт</div>
+                        <div class="weekday">Пт</div>
+                        <div class="weekday">Сб</div>
+                        <div class="weekday">Вс</div>
+                    </div>
+                    <div class="calendar-days" id="calendarDays">
+                        <!-- Дни календаря будут добавлены через JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <button class="btn btn-primary" id="resetBtn">
+                    <i class="fas fa-redo"></i> Сбросить прогресс
+                </button>
+                <button class="btn btn-secondary" id="exportBtn">
+                    <i class="fas fa-download"></i> Экспорт данных
+                </button>
+                <button class="btn btn-telegram" id="telegramBtn">
+                    <i class="fab fa-telegram"></i> Настройки Telegram
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Трекер Привычек. Создано с ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для добавления привычки -->
+    <div class="modal" id="habitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Добавить новую привычку</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="habitName">Название привычки</label>
+                    <input type="text" id="habitName" placeholder="Например: Утренняя зарядка" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="habitDescription">Описание (необязательно)</label>
+                    <textarea id="habitDescription" placeholder="Краткое описание вашей привычки" maxlength="200"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="habitColor">Цвет привычки</label>
+                    <div class="color-picker">
+                        <input type="radio" name="habitColor" value="#00d4ff" id="color1" checked>
+                        <label for="color1" class="color-option" style="background: #00d4ff;"></label>
+                        
+                        <input type="radio" name="habitColor" value="#ff6b35" id="color2">
+                        <label for="color2" class="color-option" style="background: #ff6b35;"></label>
+                        
+                        <input type="radio" name="habitColor" value="#4ecdc4" id="color3">
+                        <label for="color3" class="color-option" style="background: #4ecdc4;"></label>
+                        
+                        <input type="radio" name="habitColor" value="#ff9ff3" id="color4">
+                        <label for="color4" class="color-option" style="background: #ff9ff3;"></label>
+                        
+                        <input type="radio" name="habitColor" value="#feca57" id="color5">
+                        <label for="color5" class="color-option" style="background: #feca57;"></label>
+                        
+                        <input type="radio" name="habitColor" value="#48dbfb" id="color6">
+                        <label for="color6" class="color-option" style="background: #48dbfb;"></label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn">Отмена</button>
+                <button class="btn btn-primary" id="saveHabitBtn">Сохранить привычку</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для настроек Telegram -->
+    <div class="modal" id="telegramModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fab fa-telegram"></i> Настройки Telegram уведомлений</h3>
+                <button class="modal-close" id="closeTelegramModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="telegram-setup">
+                    <div class="setup-step">
+                        <h4><i class="fas fa-1"></i> Создайте бота</h4>
+                        <p>Напишите <a href="https://t.me/botfather" target="_blank">@BotFather</a> в Telegram и создайте нового бота командой:</p>
+                        <code>/newbot</code>
+                        <p>Скопируйте токен бота (выглядит как <code>123456789:ABCdefGHIjklMNOpqrsTUVwxyz</code>)</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="botToken">Токен бота</label>
+                        <input type="text" id="botToken" placeholder="Вставьте токен бота" maxlength="100">
+                    </div>
+                    
+                    <div class="setup-step">
+                        <h4><i class="fas fa-2"></i> Получите ваш Chat ID</h4>
+                        <p>Напишите вашему боту любое сообщение, затем нажмите кнопку ниже:</p>
+                        <button class="btn btn-secondary" id="getChatIdBtn">
+                            <i class="fas fa-search"></i> Получить Chat ID
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="chatId">Ваш Chat ID</label>
+                        <input type="text" id="chatId" placeholder="Chat ID будет получен автоматически" readonly>
+                    </div>
+                    
+                    <div class="setup-step">
+                        <h4><i class="fas fa-3"></i> Настройте время уведомлений</h4>
+                        <p>Выберите время для ежедневных уведомлений:</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notificationInterval">Интервал уведомлений (каждые X часов)</label>
+                        <input type="number" id="notificationInterval" min="1" max="24" value="6" step="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="enableNotifications">Ежедневные уведомления</label>
+                        <label class="switch">
+                            <input type="checkbox" id="enableNotifications" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelTelegramBtn">Отмена</button>
+                <button class="btn btn-primary" id="saveTelegramBtn">Сохранить настройки</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
